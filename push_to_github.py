@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """把 buzhi-climbing-ops 推到 GitHub（用 PAT，一次搞定）。
 
 用法：
@@ -22,7 +22,27 @@ import urllib.request
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-GIT = r"C:\Program Files\WorkBuddy\resources\vendor\PortableGit\cmd\git.exe"
+def _find_git():
+    env = os.environ.get("GIT_PATH")
+    if env and os.path.exists(env):
+        return env
+    cands = [
+        r"C:\Program Files\Git\cmd\git.exe",
+        r"C:\Program Files (x86)\Git\cmd\git.exe",
+        r"C:\Program Files\WorkBuddy\resources\vendor\PortableGit\cmd\git.exe",
+        os.path.expandvars(r"%LOCALAPPDATA%\Programs\Git\cmd\git.exe"),
+    ]
+    for c in cands:
+        if os.path.exists(c):
+            return c
+    for d in os.environ.get("PATH", "").split(os.pathsep):
+        c = os.path.join(d, "git.exe")
+        if os.path.exists(c):
+            return c
+    return "git"
+
+
+GIT = _find_git()
 REPO_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_NAME = "buzhi-climbing-ops"
 

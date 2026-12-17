@@ -158,3 +158,28 @@ buzhi-climbing-ops/
 - [ ] 私信/咨询/报名意向人工补录 → 才能算「内容→报名」转化
 - [ ] 定时自动抓数（目前是手动运行 `dy_review.py` / `xhs_login.py`）
 - [ ] 小红书图文版内容（把长视频拆成步骤图）
+
+---
+
+## 十、数据与报告归档索引（2026-12-17 补）
+
+运营数据按日期命名，全部在 data/ 下，可直接复现每份复盘：
+
+| 位置 | 内容 |
+|---|---|
+| data/douyin/dy_works_<date>.json | 抖音作品 + 全部指标（逐条），2026-10-19 → 2026-12-07 |
+| data/douyin/dy_fans_check_<date>.json | 抖音粉丝/获赞/关注（账号级），20261024 → 20261207 |
+| data/douyin/dy_metrics_<date>.json / dy_all_<date>.json | 每轮复盘用的派生表（含 CTR/完播/涨粉） |
+| data/douyin/*.xlsx | 2026-12-17 从创作者中心导出的原始表：作品列表导出.xlsx（28 条）、dy_30d_数据表现_短视频全量指标.xlsx（30 天逐日）、xhs_笔记列表明细表.xlsx（小红书 12 条） |
+| data/xiaohongshu/xhs_notes_<date>.json | 小红书笔记（抓取版），2026-10-13、2026-11-18 |
+| eports/*.md | 每轮复盘 / 预测 / 发布文案的 Markdown 版 |
+| docs/*.docx | 同一批报告的 Word 版（11 月月报、滚动 30 天、12 月双平台复盘、五条发布文案、合集方案、1k 粉预测） |
+
+### 复现一次复盘
+
+1. collector/dy_review.py 抓抖音作品 → data/douyin/dy_works_<date>.json
+2. collector/dy_fans_check.py 抓账号级 → data/douyin/dy_fans_check_<date>.json
+3. collector/xhs_login.py 抓小红书 → data/xiaohongshu/xhs_notes_<date>.json
+4. 用 eports/ 里的脚本做汇总分析（或在创作者中心导出 xlsx 后手工对照）
+
+> 本仓库已设 **Public**（2026-12-17），所以不要提交 .auth* 登录态、cookie、飞书 pp_secret、GitHub token 等任何凭证。.gitignore 已排除 .auth*/、config.json、github_token*。
